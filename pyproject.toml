@@ -5,13 +5,9 @@ description = "BTC/USD Break of Structure + Order Block on Coinbase (paper tradi
 requires-python = ">=3.10"
 
 dependencies = [
-    "ccxt>=4.0.0",
     "pyyaml>=6.0",
     "httpx>=0.25.0",
-    "aiofiles>=23.0.0",
-    "numpy>=1.24.0",
-    "pandas>=2.0.0",
-    "rich>=13.0.0",
+    "anthropic>=0.25.0",
 ]
 
 [build-system]

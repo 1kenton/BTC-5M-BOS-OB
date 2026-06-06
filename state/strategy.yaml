@@ -1,48 +1,10 @@
 version: "01"
-timeframe: "5m"
-strategy_name: "Break of Structure (BOS) + Order Block (OB) + Liquidity Sweep"
+strategy_name: "Break of Structure (BOS) + Order Block (OB)"
 
-step_1_spot_movement:
-  description: "Identify aggressive buy/sell movements on 15m chart"
-  bullish_pattern: "pushup → consolidation → pushup"
-  bearish_pattern: "pushdown → consolidation → pushdown"
-  confirmation: "Mark/highlight the movement for reference"
-
-step_2_break_of_structure:
-  description: "Confirm BOS on 5m timeframe"
-  bullish_bos: "Price must break ABOVE previous high"
-  bearish_bos: "Price must break BELOW previous low"
-  placement: "Mark BOS level with trend line"
-  importance: "Required - foundation of the setup"
-
-step_3_order_block:
-  description: "Identify Order Block (OB) on 5m"
-  bullish_ob: "Last RED candle before upward movement"
-  bearish_ob: "Last GREEN candle before downward movement"
-  placement: "Draw rectangle from bottom to top (or top to bottom for short)"
-  entry_level: "At the TOP of Order Block (long) or BOTTOM (short)"
-  importance: "Required - primary entry zone"
-
-step_4_liquidity_sweep_and_fvg:
-  description: "Confirm with internal pullback and Fair Value Gap"
-  liquidity_sweep: "Internal pullback/movement inside Order Block"
-  fair_value_gap: "Any FVG (even tiny) before Order Block validates setup"
-  importance: "Confirms OB validity"
-
-entry_and_exit:
-  entry_rule: "At top of OB (long) or bottom of OB (short)"
-  stop_loss_rule: "Slightly below OB (long) or above OB (short)"
-  take_profit_rule: "At the extreme high/low of prior move"
-  risk_reward_ratio: 5.0
-  description: "1:5 R:R (risk $100, target $500)"
-
-position_sizing:
-  risk_percent: 1.0
-  position_size_r: 0.5
-
-confirmation_order:
-  first: "BOS (break of structure)"
-  second: "OB (order block identification)"
-  third: "Liquidity sweep (internal movement)"
-  fourth: "Fair value gap (optional but confirming)"
-  rule: "All four must align for high probability entry"
+# Tunable parameters (Hermes changes ONE per reflection cycle)
+entry:
+  swing_n: 3                # n-bar pivot lookback for swing detection
+  impulse_threshold: 1.5    # BOS candle range must be >= this x ATR
+  bos_lookback: 50          # max bars to scan back for a BOS setup
+  ob_buffer_pct: 0.001      # SL buffer fraction beyond OB edge
+  min_rr: 3.0               # minimum R:R to take the trade (video targets ~5)
